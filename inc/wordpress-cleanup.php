@@ -2,8 +2,8 @@
 /**
  * WordPress Cleanup
  *
- * @package      EAStarter
- * @author       Bill Erickson
+ * @package      AllmaxEXp
+ * @author       Ugochukwu Ogoke
  * @since        1.0.0
  * @license      GPL-2.0+
 **/
@@ -14,7 +14,7 @@
 * If there is a theme in the repo with the same name, this prevents WP from prompting an update.
 *
 * @since  1.0.0
-* @author Bill Erickson
+* @author Ugochukwu Ogoke
 * @link   http://www.billerickson.net/excluding-theme-from-updates
 * @param  array $r Existing request arguments
 * @param  string $url Request URL
