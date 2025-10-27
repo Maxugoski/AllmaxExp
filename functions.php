@@ -219,6 +219,49 @@ add_action( 'after_setup_theme', 'ea_setup' );
  * Template Hierarchy
  *
  */
+/**
+ * Homepage hero section (AllmaxEXp)
+ */
+function allmax_hero_section() {
+	if ( ! ( is_front_page() || is_home() ) ) {
+		return;
+	}
+
+	// Query latest post
+	$hero = new WP_Query( array( 'posts_per_page' => 1, 'post_status' => 'publish' ) );
+	if ( ! $hero->have_posts() ) {
+		return;
+	}
+
+	$hero->the_post();
+	$pid = get_the_ID();
+	$title = get_the_title();
+	$excerpt = get_the_excerpt();
+	$permalink = get_permalink();
+	$thumb = get_the_post_thumbnail_url( $pid, 'large' );
+
+	echo '<section class="allmax-hero" aria-hidden="false">';
+		echo '<div class="wrap">';
+			echo '<article class="hero-article">';
+				if ( $thumb ) {
+					echo '<a class="hero-image" href="' . esc_url( $permalink ) . '" style="background-image: url(' . esc_url( $thumb ) . ')"></a>';
+				}
+				echo '<div class="hero-content">';
+					echo '<h2 class="hero-label">Latest</h2>';
+					echo '<h1 class="hero-title"><a href="' . esc_url( $permalink ) . '">' . esc_html( $title ) . '</a></h1>';
+					if ( $excerpt ) {
+						echo '<p class="hero-excerpt">' . esc_html( $excerpt ) . '</p>';
+					}
+					echo '<p class="hero-cta"><a class="button" href="' . esc_url( $permalink ) . '">Read story</a></p>';
+					echo '</div>';
+				echo '</article>';
+			echo '</div>';
+		echo '</section>';
+
+	wp_reset_postdata();
+
+}
+add_action( 'tha_content_top', 'allmax_hero_section', 5 );
 function ea_template_hierarchy( $template ) {
 
 	if( is_home() || is_search() )
