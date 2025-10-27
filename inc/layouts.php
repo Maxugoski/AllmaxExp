@@ -123,7 +123,7 @@ add_action( 'acf/init', 'ea_page_layout_metabox' );
 function ea_widgets_init() {
 
 	register_sidebar( ea_widget_area_args( array(
-		'name' => esc_html__( 'Primary Sidebar', 'ea-starter' ),
+		'name' => esc_html__( 'Primary Sidebar', 'allmaxexp' ),
 	) ) );
 
 }

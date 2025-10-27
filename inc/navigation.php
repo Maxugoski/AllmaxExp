@@ -152,13 +152,13 @@ function ea_archive_paginated_navigation() {
 
 	echo '<nav class="archive-pagination pagination">';
 
-	$before_number = '<span class="screen-reader-text">' . __( 'Go to page', 'ea-starter' ) . '</span>';
+	$before_number = '<span class="screen-reader-text">' . __( 'Go to page', 'allmaxexp' ) . '</span>';
 
-	printf( '<ul role="navigation" aria-label="%s">', esc_attr__( 'Pagination', 'ea-starter' ) );
+	printf( '<ul role="navigation" aria-label="%s">', esc_attr__( 'Pagination', 'allmaxexp' ) );
 
 	// Previous Post Link.
 	if ( get_previous_posts_link() ) {
-		$label		= __( '<span class="screen-reader-text">Go to</span> Previous Page', 'ea-starter' );
+	$label		= __( '<span class="screen-reader-text">Go to</span> Previous Page', 'allmaxexp' );
 		$link       = get_previous_posts_link( apply_filters( 'genesis_prev_link_text', '&#x000AB; ' . $label ) );
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value is hardcoded and safe, not set via input.
 		printf( '<li class="pagination-previous">%s</li>' . "\n", $link );
@@ -172,7 +172,7 @@ function ea_archive_paginated_navigation() {
 		printf( '<li%s><a href="%s">%s</a></li>' . "\n", $class, get_pagenum_link( 1 ), trim( $before_number . ' 1' ) );
 
 		if ( ! in_array( 2, $links, true ) ) {
-			$label	= sprintf( '<span class="screen-reader-text">%s</span> &#x02026;', __( 'Interim pages omitted', 'ea-starter' ) );
+			$label	= sprintf( '<span class="screen-reader-text">%s</span> &#x02026;', __( 'Interim pages omitted', 'allmaxexp' ) );
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value is known to be safe, not set via input.
 			printf( '<li class="pagination-omission">%s</li> ' . "\n", $label );
 		}
@@ -185,7 +185,7 @@ function ea_archive_paginated_navigation() {
 		$aria  = '';
 		if ( $paged === $link ) {
 			$class = ' class="active" ';
-			$aria  = ' aria-label="' . esc_attr__( 'Current page', 'ea-starter' ) . '" aria-current="page"';
+			$aria  = ' aria-label="' . esc_attr__( 'Current page', 'allmaxexp' ) . '" aria-current="page"';
 		}
 
 		printf(
@@ -204,7 +204,7 @@ function ea_archive_paginated_navigation() {
 	if ( ! in_array( $max, $links, true ) ) {
 
 		if ( ! in_array( $max - 1, $links, true ) ) {
-			$label = sprintf( '<span class="screen-reader-text">%s</span> &#x02026;', __( 'Interim pages omitted', 'ea-starter' ) );
+			$label = sprintf( '<span class="screen-reader-text">%s</span> &#x02026;', __( 'Interim pages omitted', 'allmaxexp' ) );
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value is known to be safe, not set via input.
 			printf( '<li class="pagination-omission">%s</li> ' . "\n", $label );
 		}
@@ -217,7 +217,7 @@ function ea_archive_paginated_navigation() {
 
 	// Next Post Link.
 	if ( get_next_posts_link() ) {
-		$label = __( '<span class="screen-reader-text">Go to</span> Next Page', 'ea-starter' );
+	$label = __( '<span class="screen-reader-text">Go to</span> Next Page', 'allmaxexp' );
 		$link       = get_next_posts_link( apply_filters( 'genesis_next_link_text', $label . ' &#x000BB;' ) );
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value is hardcoded and safe, not set via input.
 		printf( '<li class="pagination-next">%s</li>' . "\n", $link );

@@ -61,6 +61,9 @@ function ea_scripts() {
 	wp_enqueue_style( 'ea-fonts', ea_theme_fonts_url() );
 	wp_enqueue_style( 'ea-style', get_template_directory_uri() . '/assets/css/main.css', array(), filemtime( get_template_directory() . '/assets/css/main.css' ) );
 
+	// Brand stylesheet (overrides, hero, logo styling)
+	wp_enqueue_style( 'allmax-brand', get_template_directory_uri() . '/assets/css/brand.css', array( 'ea-style', 'ea-fonts' ), filemtime( get_template_directory() . '/assets/css/brand.css' ) );
+
 }
 add_action( 'wp_enqueue_scripts', 'ea_scripts' );
 
@@ -79,7 +82,9 @@ add_action( 'enqueue_block_editor_assets', 'ea_gutenberg_scripts' );
  *
  */
 function ea_theme_fonts_url() {
-	return false;
+	// Poppins for headings, Outfit for body. Display=swap for performance.
+	$fonts = 'family=Poppins:wght@300;400;600;700;800&family=Outfit:wght@300;400;600;700&display=swap';
+	return 'https://fonts.googleapis.com/css2?' . $fonts;
 }
 
 if ( ! function_exists( 'ea_setup' ) ) :
@@ -196,6 +201,14 @@ function ea_setup() {
 			'slug'  => 'grey',
 			'color' => '#FAFAFA',
 		),
+	) );
+
+	// Custom logo support (for site branding)
+	add_theme_support( 'custom-logo', array(
+		'height'      => 60,
+		'width'       => 300,
+		'flex-height' => true,
+		'flex-width'  => true,
 	) );
 
 }

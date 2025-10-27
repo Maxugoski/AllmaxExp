@@ -108,7 +108,7 @@ class BE_ACF_Customizations {
 	function register_options_page() {
 		if ( function_exists( 'acf_add_options_page' ) ) {
 			acf_add_options_page( array(
-				'title'      => __( 'Site Options', 'ea-starter' ),
+				'title'      => __( 'Site Options', 'allmaxexp' ),
 				'capability' => 'manage_options',
 			) );
 		}
