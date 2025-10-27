@@ -2,8 +2,8 @@
 /**
  * Shared Counts
  *
- * @package      EAStarter
- * @author       Bill Erickson
+ * @package      AllmaxEXp
+ * @author       Ugochukwu Ogoke
  * @since        1.0.0
  * @license      GPL-2.0+
 **/
@@ -73,7 +73,7 @@ add_filter( 'shared_counts_theme_locations', 'ea_shared_counts_locations' );
 
 /**
  * Production URL
- * @author Bill Erickson
+ * @author Ugochukwu Ogoke
  * @link https://sharedcountsplugin.com/2019/03/27/use-production-url-when-in-development-or-staging/
  *
  * @param string $url (optional), URL to convert to production.
@@ -93,7 +93,7 @@ function ea_production_url( $url = false ) {
 
 /**
  * Use Production URL for Share Count API
- * @author Bill Erickson
+ * @author Ugochukwu Ogoke
  * @link http://www.billerickson.net/code/use-production-url-in-shared-counts/
  *
  * @param array $params, API parameters used when fetching share counts
@@ -107,7 +107,7 @@ add_filter( 'shared_counts_api_params', 'ea_production_url_share_count_api' );
 
 /**
  * Use Production URL for Share Count link
- * @author Bill Erickson
+ * @author Ugochukwu Ogoke
  * @link http://www.billerickson.net/code/use-production-url-in-shared-counts/
  *
  * @param array $link, elements of the link

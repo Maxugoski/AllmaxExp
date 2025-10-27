@@ -2,8 +2,8 @@
 /**
  * AMP functionality
  *
- * @package      EAStarter
- * @author       Bill Erickson
+ * @package      AllmaxEXp
+ * @author       Ugochukwu Ogoke
  * @since        1.0.0
  * @license      GPL-2.0+
 **/
