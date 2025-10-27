@@ -33,11 +33,19 @@ echo '<div class="site-container">';
 		echo '<div class="title-area">';
 		$logo_tag = ( apply_filters( 'ea_h1_site_title', false ) || ( is_front_page() && is_home() ) ) ? 'h1' : 'p';
 
-		// Prefer custom logo if set; otherwise show a styled text logo
+		// Prefer custom logo if set; otherwise use shipped logo.svg if present, else styled text logo
 		if ( function_exists( 'the_custom_logo' ) && has_custom_logo() ) {
 			the_custom_logo();
 		} else {
-			echo '<' . $logo_tag . ' class="site-title"><a href="' . esc_url( home_url() ) . '" rel="home"><span class="brand-text">Allmax<span class="brand-accent">EXp</span></span></a></' . $logo_tag . '>';
+			$shipped_logo = get_template_directory() . '/assets/icons/logo.svg';
+			if ( file_exists( $shipped_logo ) ) {
+				$logo_url = get_template_directory_uri() . '/assets/icons/logo.svg';
+				echo '<a class="custom-logo-link" href="' . esc_url( home_url() ) . '" rel="home">';
+				echo '<img class="site-logo" src="' . esc_url( $logo_url ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" />';
+				echo '</a>';
+			} else {
+				echo '<' . $logo_tag . ' class="site-title"><a href="' . esc_url( home_url() ) . '" rel="home"><span class="brand-text">Allmax<span class="brand-accent">EXp</span></span></a></' . $logo_tag . '>';
+			}
 		}
 
 		if( apply_filters( 'ea_header_site_description', false ) )
