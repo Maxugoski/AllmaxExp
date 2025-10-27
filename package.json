@@ -1,0 +1,13 @@
+{
+  "name": "allmaxexp-theme",
+  "version": "1.0.0",
+  "description": "Build scripts for AllmaxEXp WordPress theme (SCSS compilation)",
+  "private": true,
+  "scripts": {
+    "build-css": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
+    "watch-css": "sass --watch assets/scss/main.scss:assets/css/main.css --style=compressed"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}
