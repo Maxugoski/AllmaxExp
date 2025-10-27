@@ -5,7 +5,7 @@
  * @link https://www.billerickson.net/wordpress-gutenberg-block-widget-areas/
  *
  * @package      AllmaxEXp
- * @author       Bill Erickson
+ * @author       Ugochukwu Ogoke
  * @since        1.0.0
  * @license      GPL-2.0+
 **/
